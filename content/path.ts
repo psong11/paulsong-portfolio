@@ -94,12 +94,21 @@ export const PATH: PathStop[] = [
       "Daily expanded-learning curriculum at Luigi Aprea Elementary — STEM, literacy, and PE",
   },
   {
-    years: "2025–",
+    years: "2025–26",
     org: "Walmart",
     logo: "/path-logos/walmart.png",
     role: "Product Manager, Membership",
     lesson: "modernizing legacy ops",
     detail:
       "Developing an iPad application used across 600 stores for ~50M customer interactions/yr",
+  },
+  {
+    years: "2026–",
+    org: "Walmart",
+    logo: "/path-logos/walmart.png",
+    role: "AI & Data Product Manager, Sam\u2019s Club",
+    lesson: "making data trustworthy",
+    detail:
+      "Moving Sam\u2019s Club clickstream data from vendor-dependent workflows to a governed, reusable platform",
   },
 ];
