@@ -30,7 +30,7 @@ export const PATH: PathStop[] = [
     org: "Stanford University",
     logo: "/path-logos/stanford.png",
     role: "Horizon Scholar",
-    lesson: "foray into higher education",
+    lesson: "foray into institutional education",
     detail:
       "One of 21 chosen nationwide · High School Summer College with fully covered tuition, room, and books",
   },
@@ -100,7 +100,7 @@ export const PATH: PathStop[] = [
     role: "Product Manager, Membership",
     lesson: "modernizing legacy ops",
     detail:
-      "Developing an iPad application used across 600 stores for ~50M customer interactions/yr",
+      "Developed an iPad application used across 600 stores for ~50M customer interactions/yr",
   },
   {
     years: "2026–",
