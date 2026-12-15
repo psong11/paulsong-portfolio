@@ -18,7 +18,7 @@ import { ReadingShelf } from "@/components/reading-shelf";
 import { OutsideGallery } from "@/components/outside-gallery";
 import { OUTSIDE } from "@/content/outside";
 import { InfluenceList } from "@/components/influence-list";
-import { GradSchoolNote } from "@/components/grad-school-note";
+// import { GradSchoolNote } from "@/components/grad-school-note";
 
 export default function HomePage() {
   return (
@@ -164,8 +164,9 @@ export default function HomePage() {
       {/* Formative canon — the fun one */}
       <InfluenceList influences={INFLUENCES} />
 
-      {/* Currently enrolled — a program, not a project */}
-      <GradSchoolNote />
+      {/* Currently enrolled — a program, not a project.
+          Hidden for now, per Paul — uncomment (and its import) to restore. */}
+      {/* <GradSchoolNote /> */}
 
       {/* Footer */}
       <footer className="mt-24 border-t border-line-soft pt-6">
