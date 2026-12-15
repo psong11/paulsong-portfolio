@@ -5,7 +5,15 @@ import { ArtStack } from "@/components/art-stack";
 // Each piece is matted on a near-white sheet so it reads as an intentional
 // gallery mat hung on the paper ground, then captioned in the site's own
 // type system. Untitled pieces say so, quietly.
-function ArtCard({ piece }: { piece: ArtPiece }) {
+function ArtCard({
+  piece,
+  padCaption = false,
+}: {
+  piece: ArtPiece;
+  /** A neighbor in this row is a stack with a shuffle hint under it, so
+   *  reserve the same height to keep the row's captions level. */
+  padCaption?: boolean;
+}) {
   const { src, alt, title, medium, year, width, height, behind } = piece;
 
   const mat =
@@ -45,6 +53,7 @@ function ArtCard({ piece }: { piece: ArtPiece }) {
   return (
     <figure className="flex flex-col">
       {image}
+      {padCaption && <div aria-hidden className="hidden h-8 sm:block" />}
 
       <figcaption className="mt-3 flex items-baseline justify-between gap-3">
         <span className="font-serif text-[0.95rem] italic text-ink-soft">
@@ -104,7 +113,10 @@ export function ArtGallery({ pieces }: { pieces: ArtPiece[] }) {
                 className="sm:min-w-0 sm:basis-0"
                 style={{ flexGrow: piece.width / piece.height }}
               >
-                <ArtCard piece={piece} />
+                <ArtCard
+                  piece={piece}
+                  padCaption={!piece.behind && row.some((p) => p.behind)}
+                />
               </div>
             ))}
             {/* A short final row would stretch its pieces huge; an empty
