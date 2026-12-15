@@ -109,6 +109,6 @@ export const PATH: PathStop[] = [
     role: "AI & Data Product Manager, Sam\u2019s Club",
     lesson: "making data trustworthy",
     detail:
-      "Moving Sam\u2019s Club clickstream data from vendor-dependent workflows to a governed, reusable platform",
+      "Building a reliable and fine-tuned clickstream data foundation for Sam\u2019s Club eCommerce.",
   },
 ];
