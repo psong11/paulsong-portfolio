@@ -34,4 +34,5 @@ export const INFLUENCES: Influence[] = [
   { title: "Hoppers", medium: "Film · 2026" },
   { title: "Buzz Lightyear of Star Command", medium: "Game · 2000" },
   { title: "Zoombinis", medium: "Game · 1996" },
+  { title: "The Midnight Gospel", medium: "Series · 2020" },
 ];
