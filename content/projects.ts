@@ -128,6 +128,18 @@ export const PROJECTS: Project[] = [
     thumbnail: "/thumbnails/vayomer-cover.jpg", // the dashboard mid-listen, real waveform from a real reply
   },
   {
+    slug: "relievo",
+    title: "Relievo",
+    tagline:
+      "A 3D globe that shows what the soil is, what grows best in it, and which land is under strain.",
+    why: "What should the world grow where, and which land can\u2019t take much more? The answers are public, but scattered across the UN, NASA, and a dozen other sources. This puts them on one globe: click anywhere for a report on its soil, its crops today and in the 2050s, and its risks.",
+    tags: ["React", "MapLibre", "Python", "FAO", "SoilGrids"],
+    status: "shipped",
+    accent: "#12504c", // deep water green, the app's own ink
+    liveUrl: "https://relievo.paulsong.dev",
+    thumbnail: "/thumbnails/relievo.jpg", // soil draped over the Bernese Alps, from the live app
+  },
+  {
     slug: "kepler452b",
     title: "kepler452b",
     tagline:
