@@ -140,6 +140,18 @@ export const PROJECTS: Project[] = [
     thumbnail: "/thumbnails/relievo.jpg", // soil draped over the Bernese Alps, from the live app
   },
   {
+    slug: "valence",
+    title: "Valence",
+    tagline:
+      "Name a molecule, or just describe it. Turn it over in 3D, see why it has that shape, and watch it react.",
+    why: "Chemistry usually arrives as flat drawings and a wall of vocabulary. Here the shape comes first, built from measured angles and sizes wherever they exist, and every hard word explains itself when you point at it.",
+    tags: ["TypeScript", "React", "three.js", "PubChem", "In-browser AI search"],
+    status: "shipped",
+    accent: "#3557b7", // nitrogen blue, the app's own, inked for paper
+    liveUrl: "https://valence.paulsong.dev",
+    thumbnail: "/thumbnails/valence.jpg", // caffeine, from the live app
+  },
+  {
     slug: "kepler452b",
     title: "kepler452b",
     tagline:
