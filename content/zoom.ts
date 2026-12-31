@@ -104,7 +104,7 @@ export const STOPS: Stop[] = [
     title: "A voice that lives in the room",
     body: [
       "Every voice assistant I’ve used is a rented ear in someone else’s building. This one hears through a microphone I soldered and speaks from a small computer I own. Only the thinking step leaves the room.",
-      "It’s called Vayomer. The next stop is where the name comes from.",
+      "It’s called Vayomer. Scroll on to see where the name came from.",
     ],
     link: { href: "https://github.com/psong11/vayomer", label: "View the code" },
   },
