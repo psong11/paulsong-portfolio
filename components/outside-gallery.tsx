@@ -8,7 +8,7 @@ export function OutsideGallery({ photos }: { photos: OutsidePhoto[] }) {
   if (photos.length === 0) return null;
 
   return (
-    <section className="part">
+    <section className="part" id="outside">
       <header className="max-w-2xl">
         <h2 className="head">
           I love exploring new places and learning new systems.

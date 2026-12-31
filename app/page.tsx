@@ -6,6 +6,8 @@ import { ART } from "@/content/art";
 import { FILMS } from "@/content/films";
 import { BOOKS } from "@/content/books";
 import { INFLUENCES } from "@/content/influences";
+import { Contents } from "@/components/contents";
+import { CONTENTS } from "@/content/contents";
 import { ZoomStory } from "@/components/zoom/zoom-story";
 import { ProjectIndex } from "@/components/project-index";
 import { PathTimeline } from "@/components/path-timeline";
@@ -22,6 +24,7 @@ import { InfluenceList } from "@/components/influence-list";
 export default function HomePage() {
   return (
     <main>
+      <Contents parts={CONTENTS} />
       <ZoomStory />
       <div className="after pb-16">
       <ProjectIndex projects={PROJECTS} />

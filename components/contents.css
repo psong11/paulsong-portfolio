@@ -1,0 +1,86 @@
+/* The rail answers the ruler: size on the right, place on the left. */
+.rail, .bar, .sheet { font-family: var(--font-serif); color: var(--color-ink); }
+.rail { display: none; position: fixed; z-index: 20; left: 30px; top: 7vh; bottom: 7vh; width: 150px; pointer-events: none; font-size: 15.5px; line-height: 1; }
+.rail::before { content: ""; position: absolute; z-index: -1; inset: -7vh 0 -7vh -30px; width: 172px; background: linear-gradient(90deg, var(--color-paper) 78%, transparent); opacity: 0; transition: opacity .5s; }
+.rail[data-story]::before { opacity: 1; }
+.rail ol { display: flex; flex-direction: column; height: 100%; }
+.rail li { position: relative; flex-basis: 27px; min-height: 0; }
+.rail .line { position: absolute; z-index: 1; left: -14px; width: 32px; top: -8px; bottom: -8px; cursor: pointer; pointer-events: auto; }
+.rail .line::before { content: ""; position: absolute; left: 14px; top: 8px; bottom: 8px; width: 1px; background: var(--color-ink); opacity: .5; transform-origin: top; animation: rail-draw 1.5s .3s cubic-bezier(.6, 0, .2, 1) backwards; }
+.rail .done { position: absolute; left: -.5px; top: 0; width: 2px; height: 100%; background: var(--color-ink); transform: scaleY(0); transform-origin: top; transition: transform .3s ease-out; }
+.rail li::before { content: ""; position: absolute; z-index: 1; left: -4px; top: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-paper); border: 1.5px solid var(--color-ink); pointer-events: none; transition: background .3s; }
+.rail li[data-past]::before, .rail li:has([aria-current])::before { background: var(--color-ink); }
+.rail li i { position: absolute; left: 0; width: 7px; height: 1px; background: var(--color-ink); opacity: .5; }
+.rail li[data-past] i { opacity: 1; }
+.rail a { position: absolute; left: 6px; top: -14px; padding: 6px 10px 7px 12px; white-space: nowrap; color: var(--color-ink-muted); pointer-events: auto; transition: color .2s; }
+.rail li[data-past] a { color: var(--color-ink-soft); }
+.rail a:hover, .rail a[aria-current] { color: var(--color-ink); }
+.rail a[aria-current] { font-weight: 600; }
+.rail a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.rail a:focus-visible, .bar:focus-visible, .sheet :focus-visible { outline: 2px solid var(--color-clay); outline-offset: -1px; }
+.rail li a { animation: rail-in .6s calc(.4s + var(--i) * .09s) ease-out backwards; }
+@keyframes rail-draw { from { transform: scaleY(0); } }
+@keyframes rail-in { from { opacity: 0; transform: translateX(-8px); } }
+
+.rail .marker, .rail .aim { position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; }
+.rail .marker { transition: transform .3s ease-out; }
+.rail .marker::before { content: ""; position: absolute; left: -5.5px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-clay); }
+.rail .marker span, .rail .aim span { position: absolute; left: 18px; top: 0; transform: translateY(-50%); width: max-content; max-width: 128px; font-size: 14.5px; font-style: italic; line-height: 1.05; color: var(--color-clay); transition: opacity .15s; animation: rail-name .3s ease-out; }
+.rail .marker[data-quiet] span { opacity: 0; }
+.rail .aim::before { content: ""; position: absolute; left: 0; top: -.5px; width: 14px; height: 1.5px; background: var(--color-clay); }
+.rail .aim span { animation: none; color: var(--color-ink); }
+@keyframes rail-name { from { opacity: 0; } }
+
+.peek { position: absolute; z-index: 5; left: 108px; top: -22px; padding-left: 14px; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity .16s, transform .22s ease-out, visibility 0s .2s; }
+.peek[data-low] { top: auto; bottom: calc(100% - 26px); }
+.peek[data-on] { opacity: 1; visibility: visible; transform: none; transition-delay: .09s, .09s, .09s; }
+.peek > div { position: relative; width: max-content; max-width: 316px; padding: 12px 14px 12px; background: var(--color-card); border: 1.5px solid var(--color-ink); }
+/* A cast shadow, in the same ruled lines as the drawings. */
+.peek > div::after { content: ""; position: absolute; z-index: -1; inset: 7px -8px -8px 7px; background: repeating-linear-gradient(115deg, var(--color-ink) 0 1px, transparent 1px 4px); clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 0); opacity: .75; }
+.peek p { font-size: 16px; line-height: 1.32; color: var(--color-ink-soft); text-wrap: balance; }
+.peek .pics { display: flex; gap: 5px; margin-bottom: 10px; }
+.peek .pics span { position: relative; width: 92px; height: 68px; overflow: hidden; background: var(--color-mat); }
+.peek .pics span[data-whole] { width: 34px; height: 34px; margin-right: 8px; background: none; }
+.peek img { object-fit: cover; }
+.peek [data-whole] img { object-fit: contain; }
+
+/* ------------------------------------------------------------ small screens -- */
+.bar { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 16px; padding: 15px 22px calc(12px + env(safe-area-inset-bottom)); background: var(--color-paper); text-align: left; font-size: 16px; line-height: 1.3; cursor: pointer; transition: transform .35s cubic-bezier(.3, 0, .2, 1), visibility 0s; }
+.bar[data-away="true"] { transform: translateY(100%); visibility: hidden; transition-delay: 0s, .35s; }
+.bar .track { position: absolute; inset: 0 0 auto; display: flex; gap: 3px; }
+.bar .track i { flex-basis: 0; height: 3px; background: linear-gradient(var(--color-ink) 0 0) 0 / calc(var(--full, 0) * 100%) 100% no-repeat, var(--color-line); }
+.bar .now { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar b { font-weight: 600; }
+.bar em { margin-left: .3em; color: var(--color-clay); }
+.bar .next { color: var(--color-ink-muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+.sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; margin: 0; padding: 0; border: 0; border-top: 1.5px solid var(--color-ink); background: var(--color-paper); overscroll-behavior: contain; }
+.sheet[open] { animation: sheet-up .32s cubic-bezier(.2, .8, .2, 1); }
+.sheet::backdrop { background: rgb(31 27 22 / .38); }
+@keyframes sheet-up { from { transform: translateY(40%); opacity: 0; } }
+.sheet > div { max-width: 560px; margin-inline: auto; padding: 14px 22px calc(18px + env(safe-area-inset-bottom)); }
+.sheet > div:focus { outline: none; }
+.sheet header { display: flex; justify-content: space-between; align-items: center; color: var(--color-ink-muted); font-size: 16px; }
+.sheet header button { min-height: 44px; padding-left: 20px; color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sheet ol { position: relative; margin: 4px 0 0 5px; }
+.sheet li { position: relative; }
+.sheet li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 23px; height: 100%; width: 1px; background: var(--color-ink); opacity: .5; }
+.sheet li[data-past]:not(:last-child)::after { width: 2px; left: -.5px; opacity: 1; }
+.sheet li::before { content: ""; position: absolute; z-index: 1; left: -5px; top: 18px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--color-ink); background: var(--color-paper); }
+.sheet li[data-past]::before { background: var(--color-ink); }
+.sheet li:has([aria-current])::before { background: var(--color-clay); border-color: var(--color-clay); }
+.sheet a { display: block; padding: 9px 0 9px 24px; line-height: 1.3; }
+.sheet b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.sheet [aria-current] b { font-weight: 600; }
+.sheet a span { display: block; font-size: 15.5px; color: var(--color-ink-muted); }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .38s; }
+
+@media (min-width: 1180px) and (min-height: 560px) {
+  .rail { display: block; }
+  .bar, .sheet { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail *, .rail *::before, .bar, .sheet { animation: none !important; transition: none !important; }
+}
+@media print { .rail, .bar { display: none; } }

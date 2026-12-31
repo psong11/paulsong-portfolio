@@ -244,8 +244,18 @@ body {
 }
 
 /* The landing page below the zoom. */
+:root {
+  --edge: clamp(22px, 5.2vw, 84px);
+  /* Where text starts. Wide screens leave room for the contents rail. */
+  --inset: var(--edge);
+}
+@media (min-width: 1180px) and (min-height: 560px) {
+  :root {
+    --inset: clamp(186px, 13.4vw, 214px);
+  }
+}
 .after {
-  padding-inline: clamp(22px, 5.2vw, 84px);
+  padding-inline: var(--inset) var(--edge);
   background: linear-gradient(var(--color-paper), transparent 70vh);
 }
 .after > * {

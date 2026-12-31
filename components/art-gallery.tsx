@@ -89,7 +89,7 @@ export function ArtGallery({ pieces }: { pieces: ArtPiece[] }) {
   }
 
   return (
-    <section className="part">
+    <section className="part" id="art">
       <header className="max-w-2xl">
         <h2 className="head">
           Made by hand, away from the screen.

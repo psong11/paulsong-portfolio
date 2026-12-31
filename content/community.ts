@@ -8,6 +8,8 @@
 export type CommunityEntry = {
   id: string;
   org: string;
+  /** What it goes by on the contents rail, when the full name is long. */
+  short?: string;
   role: string;
   years: string;
   /** One short serif paragraph — the story, not the résumé line. */
@@ -25,6 +27,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "ayni",
     org: "Ayni Farm Support",
+    short: "Ayni",
     role: "Co-Founder",
     years: "2026 –",
     story:
@@ -42,6 +45,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "treehouse-cobblestone",
     org: "Treehouse Pantry & Cobblestone Farms",
+    short: "Cobblestone Farms",
     role: "Volunteer",
     years: "2026 –",
     story:
@@ -83,6 +87,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "aab",
     org: "Harvard Radcliffe Asian American Brotherhood",
+    short: "AAB",
     role: "Board",
     years: "2022 – 2024",
     story:
@@ -106,6 +111,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "hka",
     org: "Harvard Korean Association",
+    short: "HKA",
     role: "Board",
     years: "2020 – 2024",
     story:
@@ -138,6 +144,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "svyo",
     org: "South Valley Youth Orchestra",
+    short: "SVYO",
     role: "Founder",
     years: "2017 – 2019",
     story:
@@ -163,6 +170,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "svks",
     org: "Silicon Valley Korean School",
+    short: "Korean School",
     role: "Teaching Assistant",
     years: "2017 – 2020",
     story:
@@ -171,6 +179,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "st-louise",
     org: "St. Louise Regional Hospital",
+    short: "St. Louise",
     role: "Patient Services",
     years: "2017 – 2019",
     story:

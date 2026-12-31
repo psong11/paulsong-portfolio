@@ -55,6 +55,7 @@ export function ZoomStory() {
         // A jump link or a restored scroll lands there; it doesn't fly past everything on the way.
         const leap = Math.abs(p - st.goal) > 1.2;
         st.goal = p;
+        st.inset = boxes[1].left;
         const c = Math.round(p);
         // On phones the picture gives way as the card rises, so words never land on ink.
         const phone = innerWidth < 860, left = (i: number) => (phone && i > 0 && i < LAST ? Math.min(1, Math.max(0, (boxes[i].bottom / vh - 0.3) / 0.25)) : 1);
@@ -79,7 +80,7 @@ export function ZoomStory() {
     const c = root.current?.querySelectorAll<HTMLElement>("[data-card]")[i];
     if (!c) return;
     const b = c.getBoundingClientRect();
-    scrollTo({ top: scrollY + b.top - Math.max(40, (innerHeight - b.height) * (innerWidth < 860 ? 0.92 : 0.5)), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    scrollTo({ top: scrollY + b.top - Math.max(40, innerWidth < 860 ? (innerHeight - b.height) * 0.96 - 58 : (innerHeight - b.height) / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   return (
@@ -113,7 +114,7 @@ export function ZoomStory() {
           </div>
         </header>
         {STOPS.map((s) => (
-          <section key={s.id} aria-labelledby={`z-${s.id}`}>
+          <section key={s.id} data-stop={s.mark} aria-labelledby={`z-${s.id}`}>
             <div data-card className="card">
               <p className="size">{s.size}</p>
               <h2 id={`z-${s.id}`}>{s.title}</h2>

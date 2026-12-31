@@ -9,7 +9,7 @@ function PhotoRow({ entry, flip }: { entry: CommunityEntry; flip: boolean }) {
   const { org, role, years, story, detail, photos, box } = entry;
 
   return (
-    <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
+    <div data-stop={entry.short ?? org} className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
       <div className={flip ? "md:order-2" : ""}>
         <ArtStack photos={photos!} aspectRatio={box ? box.width / box.height : 4 / 3} sizes="(max-width: 768px) 100vw, 560px" matClass={MAT} />
       </div>
@@ -27,7 +27,7 @@ function QuietRow({ entry }: { entry: CommunityEntry }) {
   const { org, role, years, story } = entry;
 
   return (
-    <div className="border-t border-line pt-5 font-serif">
+    <div data-stop={entry.short ?? org} className="border-t border-line pt-5 font-serif">
       <h3 className="text-[1.45rem] font-medium leading-tight text-ink">{org}</h3>
       <p className="mt-1 text-[1.05rem] italic text-ink-muted">{role}, <span className="lining-nums">{years}</span></p>
       <p className="mt-2 text-[1.05rem] leading-relaxed">{story}</p>
@@ -42,7 +42,7 @@ export function CommunitySection({ entries }: { entries: CommunityEntry[] }) {
   const quiet = entries.filter((e) => !e.photos || e.photos.length === 0);
 
   return (
-    <section className="part">
+    <section className="part" id="community">
       <header className="max-w-2xl">
         <h2 className="head">
           Serving and building community.

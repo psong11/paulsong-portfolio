@@ -6,10 +6,10 @@
 .zoom-stage.turning { cursor: grabbing; user-select: none; }
 .zoom-text { position: relative; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
 .zoom-text [data-card] { pointer-events: auto; }
-.zoom section { min-height: 215vh; padding: 0 clamp(22px, 5.2vw, 84px); display: flex; align-items: center; }
+.zoom section { min-height: 215vh; padding: 0 var(--edge) 0 var(--inset); display: flex; align-items: center; }
 
 /* ---------------------------------------------------------------- hero -- */
-.zoom .hero { height: 165vh; padding: 0 clamp(22px, 5.2vw, 84px); }
+.zoom .hero { height: 165vh; padding: 0 var(--edge) 0 var(--inset); }
 .zoom .hero > div { height: 100vh; height: 100svh; width: min(560px, 100%); padding: clamp(28px, 7vh, 76px) 0 clamp(24px, 5vh, 52px); display: flex; flex-direction: column; }
 .zoom h1 { font-size: clamp(76px, 11.6vw, 190px); line-height: .82; font-weight: 500; letter-spacing: -.045em; color: var(--color-ink); margin-left: -.04em; white-space: nowrap; }
 .zoom .thesis { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -.02em; color: var(--color-ink); margin: auto 0 .55em; }
@@ -43,7 +43,7 @@
 .zoom .dyes button::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(105deg, rgb(36 29 22 / .34) 0 1px, transparent 1px 6px); }
 .zoom .dyes button[aria-pressed="true"] { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 .zoom .dyes + p { margin-top: 8px; }
-.zoom .end { min-height: 175vh; align-items: flex-end; justify-content: center; padding-bottom: 6vh; }
+.zoom .end { min-height: 175vh; padding-inline: var(--edge); align-items: flex-end; justify-content: center; padding-bottom: 6vh; }
 .zoom .end .card { width: min(620px, 100%); text-align: center; }
 .zoom .end .card p { text-wrap: balance; }
 

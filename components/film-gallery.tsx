@@ -47,7 +47,7 @@ export function FilmGallery({ films }: { films: Film[] }) {
   if (films.length === 0) return null;
 
   return (
-    <section className="part">
+    <section className="part" id="films">
       <header className="max-w-2xl">
         <h2 className="head">
           Frame by frame, by hand.

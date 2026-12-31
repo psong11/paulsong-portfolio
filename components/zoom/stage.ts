@@ -53,6 +53,8 @@ export class Stage {
   goal = 0;
   /** Share of the screen the current text covers, for phones. */
   text = 0.45;
+  /** Where the text column starts on a wide screen, in px. */
+  inset = 75;
   get height() { return this.h; }
   private sheet = 0.45;
   private fit = 1.12;
@@ -222,8 +224,8 @@ export class Stage {
     // Between chapters there is nothing to read, so the picture takes the whole sheet.
     const bloom = Math.max(open, step(0.1, 0.34, Math.abs(this.now - chapter)));
     this.sheet += (this.text - this.sheet) * (1 - Math.exp(-dt * 4));
-    const text0 = (Math.min(84, Math.max(22, this.w * 0.052)) + 410) / this.w;
-    const inL = wideScreen ? lerp(chapter === 0 ? 0.42 : Math.min(0.46, text0 + 0.02), 0, open) : 0, inB = wideScreen ? lerp(0, 0.2, open) : lerp(Math.min(0.62, this.sheet), 0.26, open);
+    const text0 = (this.inset + 410) / this.w;
+    const inL = wideScreen ? lerp(chapter === 0 ? 0.42 + (0.8 * Math.max(0, this.inset - 75)) / this.w : Math.min(0.46, text0 + 0.02), 0, open) : 0, inB = wideScreen ? lerp(0, 0.2, open) : lerp(Math.min(0.62, this.sheet), 0.26, open);
     u.uWide.value = wideScreen ? 1 : 0;
     u.uEdge.value = wideScreen && this.now > 0.5 ? 1 - open : 0;
     const text = text0;

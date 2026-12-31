@@ -18,7 +18,7 @@ export function Toolbox({ clusters }: { clusters: ToolCluster[] }) {
   if (clusters.length === 0) return null;
 
   return (
-    <section className="part">
+    <section className="part" id="tools">
       <header className="max-w-2xl">
         <h2 className="head">
           The tools, with receipts.

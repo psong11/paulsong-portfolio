@@ -5,7 +5,7 @@ export function InfluenceList({ influences }: { influences: Influence[] }) {
   if (influences.length === 0) return null;
 
   return (
-    <section className="part">
+    <section className="part" id="favorites">
       <header className="max-w-3xl">
         <h2 className="head">The movies (and shows, and games) that left a mark.</h2>
         <p className="lede">

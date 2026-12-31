@@ -6,7 +6,7 @@ const STATUS: Record<Project["status"], string> = { shipped: "Shipped", "in prog
 /** Every project, briefly. The zoom above tells the stories; this is the way back to any one of them. */
 export function ProjectIndex({ projects }: { projects: Project[] }) {
   return (
-    <section className="part" id="projects">
+    <section className="part" id="projects" data-stop="Every project">
       <h2 className="head">Every project</h2>
       <ul className="mt-10 grid grid-cols-1 gap-x-14 gap-y-9 md:grid-cols-2">
         {projects.map((p) => {

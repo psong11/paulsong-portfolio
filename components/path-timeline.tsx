@@ -12,7 +12,7 @@ export function PathTimeline({ stops }: { stops: PathStop[] }) {
   ];
 
   return (
-    <section className="part">
+    <section className="part" id="experience">
       <h2 className="head">The road so far, and what each stop taught.</h2>
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-20">
         <aside className="self-start lg:sticky lg:top-10">
@@ -35,7 +35,7 @@ export function PathTimeline({ stops }: { stops: PathStop[] }) {
         </aside>
         <ol className="font-serif">
           {stops.map((s) => (
-            <li key={`${s.years}-${s.org}-${s.role}`} className="grid grid-cols-1 gap-x-8 gap-y-1 border-t border-line py-6 last:border-b sm:grid-cols-[6.2rem_1fr]">
+            <li key={`${s.years}-${s.org}-${s.role}`} data-stop={s.years} className="grid grid-cols-1 gap-x-8 gap-y-1 border-t border-line py-6 last:border-b sm:grid-cols-[6.2rem_1fr]">
               <span className="pt-1 text-[1.1rem] tabular-nums lining-nums text-ink-muted">{s.years}</span>
               <div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

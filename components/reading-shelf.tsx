@@ -8,7 +8,7 @@ export function ReadingShelf({ books }: { books: Book[] }) {
   if (shelf.length === 0) return null;
 
   return (
-    <section className="part">
+    <section className="part" id="reading">
       <header className="max-w-3xl">
         <h2 className="head">What I&rsquo;m reading, and the lines that stuck.</h2>
         <p className="lede">A running shelf, a few shelves deep. The colored ones have something written in the margins. Pull one out.</p>
