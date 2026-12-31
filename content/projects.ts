@@ -131,8 +131,8 @@ export const PROJECTS: Project[] = [
     slug: "relievo",
     title: "Relievo",
     tagline:
-      "A 3D globe that shows what the soil is, what grows best in it, and which land is under strain.",
-    why: "What should the world grow where, and which land can\u2019t take much more? The answers are public, but scattered across the UN, NASA, and a dozen other sources. This puts them on one globe: click anywhere for a report on its soil, its crops today and in the 2050s, and its risks.",
+      "A 3D globe that shows what the soil is, what crops and livestock it feeds, and which land is under strain.",
+    why: "What should the world grow where, and which land can\u2019t take much more? The answers are public, but scattered across the UN, NASA, and a dozen other sources. This puts them on one globe: click anywhere for a report on its soil, its crops and livestock today, what could grow there by the 2050s, and its risks.",
     tags: ["React", "MapLibre", "Python", "FAO", "SoilGrids"],
     status: "shipped",
     accent: "#12504c", // deep water green, the app's own ink
