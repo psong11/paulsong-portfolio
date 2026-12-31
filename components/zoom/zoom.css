@@ -13,11 +13,12 @@
 .zoom .hero > div { height: 100vh; height: 100svh; width: min(560px, 100%); padding: clamp(28px, 7vh, 76px) 0 clamp(24px, 5vh, 52px); display: flex; flex-direction: column; }
 .zoom h1 { font-size: clamp(76px, 11.6vw, 190px); line-height: .82; font-weight: 500; letter-spacing: -.045em; color: var(--color-ink); margin-left: -.04em; white-space: nowrap; }
 .zoom .thesis { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -.02em; color: var(--color-ink); margin: auto 0 .55em; }
-.zoom .hero p:not(.thesis) { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; max-width: 24.5em; text-wrap: pretty; }
+.zoom .hero p:not(.thesis) { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; max-width: 24.5em; text-wrap: balance; }
+.zoom .hero p:not(.thesis) + p { margin-top: .55em; }
 .zoom .hero nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; font-size: 17px; }
 .zoom .hero nav a, .zoom .go a { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .zoom .hero nav a:hover, .zoom .go a:hover { text-decoration-thickness: 2px; }
-.zoom .down { align-self: flex-start; margin-top: 30px; padding: 12px 0; font-size: 17px; font-style: italic; color: var(--color-ink-muted); cursor: pointer; }
+.zoom .down { align-self: flex-start; margin-top: 18px; width: 44px; padding: 0 0 6px; cursor: pointer; }
 .zoom .down::after { content: ""; display: block; width: 1px; height: 34px; margin-top: 10px; background: var(--color-ink); transform-origin: top; animation: zoom-drop 2.6s cubic-bezier(.6, 0, .2, 1) infinite; }
 @keyframes zoom-drop { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); transform-origin: top; } 56% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 

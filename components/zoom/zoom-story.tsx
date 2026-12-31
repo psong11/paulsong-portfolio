@@ -105,9 +105,10 @@ export function ZoomStory() {
           <div data-card>
             <h1>Paul Song</h1>
             <p className="thesis">Old systems, made new.</p>
-            <p>A nature center&rsquo;s paper archive, a city&rsquo;s gas network, a farm with no sensing budget, a droid on my kitchen table. I rebuild the infrastructure people lean on, from the metal up.</p>
+            <p>The search for truth has led me to some interesting places: the gas pipes under my town, a small farm, the first page of Genesis in Hebrew. It turns out the Truth is all around me.</p>
+            <p>Scroll to see what I&rsquo;ve built along the way.</p>
             <nav aria-label="Contact">{LINKS.map(([t, h]) => <a key={t} href={h} {...out(h)}>{t}</a>)}</nav>
-            <button type="button" className="down" onClick={() => go(1)}>Start at the planet and scroll down to a molecule</button>
+            <button type="button" className="down" onClick={() => go(1)} aria-label="Scroll to the first project" />
           </div>
         </header>
         {STOPS.map((s) => (
