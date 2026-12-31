@@ -51,7 +51,7 @@ export const PROJECTS: Project[] = [
     accent: "#a2762a", // amber ochre
     liveUrl: "https://github.com/psong11/onsc-alumni-project",
     linkLabel: "View code →",
-    thumbnail: "/thumbnails/onsc-alumni.png", // the Ozark Natural Science Center brand mark
+    thumbnail: "/thumbnails/onsc-alumni.jpg", // a made-up example form, never a real one
   },
   {
     slug: "floradex",
