@@ -23,7 +23,8 @@ export function OutsideGallery({ photos }: { photos: OutsidePhoto[] }) {
 
       <div className="mt-10 columns-2 gap-4 sm:gap-6 lg:columns-3">
         {photos.map((photo) => (
-          <figure key={photo.id} className="mb-8 break-inside-avoid">
+          // Padding, not margin: Safari carries a margin over to the top of the next column.
+          <figure key={photo.id} className="break-inside-avoid pb-8">
             <Image
               src={photo.src}
               alt={photo.alt}
