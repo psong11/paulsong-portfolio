@@ -29,11 +29,14 @@ export const VIEWS: View[] = [
   { world: "table", at: AT.duck.clone().add(V(0, 0.235, 0)), wide: 0.6, az: -4, tilt: 13 },
   { world: "table", at: AT.plants.clone().add(V(-0.05, 0.22, 0.04)), wide: 0.68, az: 10, tilt: 27 },
   { world: "table", at: AT.forms.clone().add(V(0.05, 0.01, 0)), wide: 0.42, az: 8, tilt: 58 },
+  { world: "table", at: AT.knit.clone().add(V(0.012, 0.008, -0.018)), wide: 0.225, az: 5, tilt: 54, tall: 0.96 },
   { world: "table", at: AT.voice.clone().add(V(0.02, 0.03, 0.01)), wide: 0.33, az: 6, tilt: 36 },
   { world: "table", at: AT.book.clone().add(V(0.09, 0.024, -0.012)), wide: 0.15, az: 9, tilt: 68 },
   { world: "molecule", at: V(0, 0.2, 0), wide: 10, az: 0, tilt: 8 },
   { world: "table", at: V(0.04, 0.12, 0.02), wide: 1.8, az: 0, tilt: 33, tall: 1.62, over: 52 },
 ];
+
+const MOLECULE = VIEWS.findIndex((v) => v.world === "molecule");
 
 /** The dive into the coffee starts by looking at the cup. */
 const CUP: View = { world: "table", at: AT.mug.clone().add(V(0, 0.07, 0)), wide: 0.2, az: 4, tilt: 38 };
@@ -90,7 +93,7 @@ export class Stage {
     // Drag to turn the globe or the molecule. Touch keeps scrolling the page unless the drag is sideways.
     const down = (e: PointerEvent) => {
       const c = Math.round(this.now);
-      if (![0, 1, 9].includes(c)) return;
+      if (![0, 1, MOLECULE].includes(c)) return;
       let x = e.clientX;
       const move = (m: PointerEvent) => { const d = (m.clientX - x) * 0.35; x = m.clientX; this.spinGoal -= d; this.drag = d; };
       const up = () => { host.releasePointerCapture?.(e.pointerId); host.removeEventListener("pointermove", move); host.classList.remove("turning"); };
@@ -136,6 +139,8 @@ export class Stage {
 
   /** Land on a chapter at once, for reduced motion and first load. */
   jump() { this.now = this.goal; this.sheet = this.text; this.stale = 3; }
+  /** Re-dye the knitting. */
+  dye(strip: Uint8Array) { this.worlds.table?.knit.dye(strip, this.still); this.stale = 3; this.wake(); }
   wake() { if (!this.frame && !this.dead) { this.last = performance.now(); this.frame = requestAnimationFrame(this.loop); } }
 
   dispose() {
@@ -206,7 +211,7 @@ export class Stage {
     const wideScreen = this.w >= 860, u = this.print.uniforms;
 
     // Hands-on state decays as you leave.
-    const turnable = chapter === 9 || chapter < 2;
+    const turnable = chapter === MOLECULE || chapter < 2;
     if (!turnable) this.spinGoal *= 1 - Math.min(1, dt * 4);
     else if (!this.host.classList.contains("turning")) { this.drag *= 0.94; this.spinGoal -= this.drag; }
     this.spin += (this.spinGoal - this.spin) * (1 - Math.exp(-dt * 9));
@@ -228,7 +233,7 @@ export class Stage {
     const dist = 5 / half / Math.min(1 - inB, aspect * (1 - inL));
     const earthy = s.outer.world === "earth" ? s.outer.ink : 0;
     const drift = this.still ? 0 : Math.sin(this.t * 0.17) * 1.4;
-    const az = (s.az + drift + (chapter === 9 ? 0 : this.spin * (chapter < 2 ? 1 : 0) * Math.max(near, earthy > 0.99 ? 1 : 0))) * (Math.PI / 180), tilt = (s.tilt + (this.still ? 0 : this.pointer.y * -1.2)) * (Math.PI / 180);
+    const az = (s.az + drift + (chapter === MOLECULE ? 0 : this.spin * (chapter < 2 ? 1 : 0) * Math.max(near, earthy > 0.99 ? 1 : 0))) * (Math.PI / 180), tilt = (s.tilt + (this.still ? 0 : this.pointer.y * -1.2)) * (Math.PI / 180);
     cam.aspect = aspect;
     cam.position.set(-Math.sin(az) * Math.cos(tilt) * dist, Math.sin(tilt) * dist, Math.cos(az) * Math.cos(tilt) * dist);
     cam.lookAt(0, 0, 0);

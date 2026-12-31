@@ -97,6 +97,20 @@ export const STOPS: Stop[] = [
     link: { href: "https://github.com/psong11/onsc-alumni-project", label: "View the code" },
   },
   {
+    id: "knit",
+    mark: "Madeja",
+    meters: 0.13,
+    size: "13 centimeters",
+    title: "See it before you knit it",
+    body: [
+      "I knit my mom a cable scarf in a hand-dyed green called Ivy. With yarn like that, you can’t tell how the colors will fall until you’ve knit them.",
+      "Madeja (Spanish for skein) shows you first. Pick a Malabrigo color, describe a pattern in plain words, and it runs the yarn through every stitch. It knit this piece, too. Try another color.",
+    ],
+    link: { href: "https://madeja.paulsong.dev", label: "Open Madeja" },
+    also: [{ href: "#scarf", label: "See the real scarf" }],
+    note: "Not affiliated with Malabrigo.",
+  },
+  {
     id: "voice",
     mark: "Vayomer",
     meters: 0.085,
@@ -145,13 +159,14 @@ export const WORDS: { he: string; say: string; means: string }[] = [
 export const PICKS: { at: string; label: string; href: string; up: number; left?: boolean }[] = [
   { at: "globe", label: "Relievo", href: "https://relievo.paulsong.dev", up: 0.27 },
   { at: "map", label: "Odorless", href: "https://bentonville-gas-sim.vercel.app", up: 0.03 },
+  { at: "knit", label: "Madeja", href: "https://madeja.paulsong.dev", up: 0.04 },
   { at: "voice", label: "Vayomer", href: "https://github.com/psong11/vayomer", up: 0.08, left: true },
   { at: "duck", label: "open-duck", href: "/open-duck", up: 0.44 },
   { at: "forms", label: "ONSC Digitizer", href: "https://github.com/psong11/onsc-alumni-project", up: 0.03 },
   { at: "kit", label: "Valence", href: "https://valence.paulsong.dev", up: 0.06 },
   { at: "eye", label: "jetson-yolo", href: "https://github.com/psong11/jetson-yolo-stream", up: 0.16 },
   { at: "plants", label: "wy2z", href: "https://wy2z.vercel.app", up: 0.55 },
-  { at: "book", label: "Ezra", href: "https://ezra-zeta.vercel.app", up: 0.03 },
+  { at: "book", label: "Ezra", href: "https://ezra-zeta.vercel.app", up: 0.065 },
   { at: "phone", label: "Floradex", href: "/floradex", up: 0.3 },
   { at: "node", label: "kepler452b", href: "/kepler452b", up: 0.2 },
 ];

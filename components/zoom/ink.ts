@@ -59,6 +59,8 @@ export interface InkOptions {
   own?: boolean;
   side?: THREE.Side;
   map?: THREE.Texture;
+  /** Width of the finest detail, in the world's own units. Too small to cut, it prints as tone instead of a tangle of lines. */
+  fine?: number;
 }
 
 let ids = 1;
@@ -72,6 +74,7 @@ export function ink(o: InkOptions = {}): THREE.MeshLambertMaterial {
     uWash: { value: new THREE.Color(o.wash ?? "#ffffff") },
     uInk: { value: new THREE.Color(o.ink ?? INK) },
     uGap: { value: o.gap ?? 4.2 },
+    uFine: { value: o.fine ?? 0 },
     uId: { value: ((ids++ * 0.61803) % 1) * 0.9 + 0.05 },
   };
   m.userData.u = u;
@@ -90,7 +93,7 @@ export function ink(o: InkOptions = {}): THREE.MeshLambertMaterial {
       .replace("#include <common>", `#include <common>
         layout(location = 1) out highp vec4 gInfo;
         varying vec3 vInk; varying vec3 vNv; varying float vZ;
-        uniform float uTone, uGap, uId; uniform vec3 uWash, uInk;
+        uniform float uTone, uGap, uId, uFine; uniform vec3 uWash, uInk;
         ${HATCH}`)
       .replace("#include <map_fragment>", o.map ? "vec4 plate = texture2D(map, vMapUv);" : "")
       .replace("#include <opaque_fragment>", `
@@ -98,8 +101,12 @@ export function ink(o: InkOptions = {}): THREE.MeshLambertMaterial {
         float cut = engrave(vInk, L, uGap);
         vec3 wash = uWash * mix(.9, 1., L);
         ${o.map ? "wash *= plate.rgb; cut *= .8;" : ""}
-        gl_FragColor = vec4(mix(wash, uInk, cut), 1.);
         vec3 nv = normalize(vNv) * (gl_FrontFacing ? 1. : -1.);
+        if (uFine > 0.) {
+          float seen = smoothstep(2.5, 8., uFine / max(length(fwidth(vInk)), 1e-9) / uPx);
+          wash *= mix(mix(.5, 1.08, L), 1., seen); cut *= mix(.25, 1., seen); nv.xy *= seen;
+        }
+        gl_FragColor = vec4(mix(wash, uInk, cut), 1.);
         gInfo = vec4(nv.xy * .5 + .5, uId, vZ);`)
       .replace("#include <tonemapping_fragment>", "").replace("#include <colorspace_fragment>", "");
   };

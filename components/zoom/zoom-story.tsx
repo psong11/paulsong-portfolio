@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import dyes from "@/content/dyes.json";
 import { PICKS, STOPS, WORDS, type Stop } from "@/content/zoom";
 import type { Main, Stage, Tag } from "./stage";
 import "./zoom.css";
@@ -119,7 +120,7 @@ export function ZoomStory() {
               {s.body.map((b) => <p key={b}>{b}</p>)}
               {s.id === "duck" && <Hips stage={stage} />}
               {s.id === "letter" && <Verse />}
-              <Go s={s} />
+              {s.id === "knit" ? <Dyes stage={stage} s={s} /> : <Go s={s} />}
               {s.note && <p className="note">{s.note}</p>}
             </div>
           </section>
@@ -148,6 +149,23 @@ function Hips({ stage }: { stage: React.RefObject<Stage | null> }) {
   const [bad, setBad] = useState(false);
   const flip = () => { const d = stage.current?.worlds.table?.duck; if (d) d.backwards = !bad; setBad(!bad); };
   return <button type="button" className="btn" aria-pressed={bad} onClick={flip}>{bad ? "Turn the hips the right way" : "Turn the hips the wrong way"}</button>;
+}
+
+// The colors as they run along the real yarn, a dozen samples each.
+const STRIPS = dyes.map((d) => { const b = atob(d.strip); return Array.from({ length: 12 }, (_, i) => `rgb(${[0, 1, 2].map((k) => b.charCodeAt(i * 30 + k)).join(" ")})`).join(", "); });
+const design = (color: string) => `https://madeja.paulsong.dev/#${new URLSearchParams({ make: "scarf", yarn: "rios", colors: color, pattern: "Three-strand braid all over" })}`;
+function Dyes({ stage, s }: { stage: React.RefObject<Stage | null>; s: Stop }) {
+  const [on, setOn] = useState(0), name = dyes[on].name;
+  const pick = (i: number) => { setOn(i); stage.current?.dye(Uint8Array.from(atob(dyes[i].strip), (c) => c.charCodeAt(0))); };
+  return (
+    <>
+      <div>
+        <div className="dyes" role="group" aria-label="Yarn color">{dyes.map((d, i) => <button key={d.name} type="button" aria-label={d.name} title={d.name} aria-pressed={i === on} style={{ "--dye": STRIPS[i] } as React.CSSProperties} onClick={() => pick(i)} />)}</div>
+        <p aria-live="polite"><i>{name}</i></p>
+      </div>
+      <Go s={{ ...s, link: { href: design(name), label: `Open this scarf in Madeja` } }} />
+    </>
+  );
 }
 
 function Verse() {

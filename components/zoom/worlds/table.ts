@@ -3,6 +3,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { chain, lines, type LineSet } from "../ink";
 import { dice, Level } from "../level";
 import { Duck } from "./duck";
+import { knitting } from "./knit";
 import { caffeine } from "./molecule";
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -14,7 +15,7 @@ const merge = (g: THREE.BufferGeometry[]) => mergeGeometries(g.map((x) => { cons
 /** Where each thing sits, in metres from the middle of the table. */
 export const AT = {
   duck: V(-0.22, 0, 0.02), plants: V(0.38, 0, -0.2), forms: V(0.14, 0, 0.32), voice: V(-0.72, 0, 0.3), book: V(0.62, 0, 0.24), mug: V(0.39, 0, 0.36),
-  globe: V(-0.84, 0, -0.22), map: V(-0.6, 0, 0.03), node: V(0.9, 0, -0.2), kit: V(-0.09, 0, 0.4), eye: V(0.09, 0, 0.06), phone: V(0.67, 0, -0.06),
+  globe: V(-0.84, 0, -0.22), map: V(-0.6, 0, 0.03), node: V(0.9, 0, -0.2), kit: V(-0.09, 0, 0.4), eye: V(0.09, 0, 0.06), phone: V(0.67, 0, -0.06), knit: V(-0.4, 0, 0.35),
 };
 
 function print(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) {
@@ -64,11 +65,12 @@ const page = (hebrew: string, verses: string[], scale: number) => print(Math.rou
   });
 });
 
-export async function table(fonts: { hand: string; hebrew: string; serif: string }): Promise<Level & { duck: Duck; voice: LineSet; props: Record<string, THREE.Object3D> }> {
+export async function table(fonts: { hand: string; hebrew: string; serif: string }): Promise<Level & { duck: Duck; voice: LineSet; knit: Awaited<ReturnType<typeof knitting>>; props: Record<string, THREE.Object3D> }> {
   const L = new Level([-0.45, 1, 0.42], 1.2, 2.4), roll = dice(11);
   await Promise.all([document.fonts.load(`40px ${fonts.hand}`, "Morgan"), document.fonts.load(`40px ${fonts.hebrew}`, RIGHT[2]), document.fonts.load(`40px ${fonts.serif}`, "Ozark")]).catch(() => {});
-  const [duck, habitat, town] = await Promise.all([
+  const [duck, knit, habitat, town] = await Promise.all([
     Duck.load(L),
+    knitting(L),
     new THREE.TextureLoader().loadAsync("/world/habitat.webp"),
     fetch("/world/city.json").then((r) => r.json()).then((d: { pipes: { lost: number; p: number[] }[] }) => print(1184, 904, (c) => {
       c.translate(620, 420); c.scale(0.078, 0.078); c.strokeStyle = "#c4532a"; c.lineCap = "round";
@@ -83,7 +85,7 @@ export async function table(fonts: { hand: string; hebrew: string; serif: string
 
   // Table: five boards.
   const wood = L.ink({ tone: 0.97, wash: "#f3e6cf", gap: 5.4 });
-  for (let i = 0; i < 5; i++) L.add(box(2.3, 0.035, 0.208, 0, -0.035, -0.42 + i * 0.21), wood).castShadow = false;
+  for (let i = 0; i < 5; i++) L.add(box(2.3, 0.035, 0.2095, 0, -0.035, -0.42 + i * 0.21), wood).castShadow = false;
   for (const [x, z] of [[-1.05, -0.45], [1.05, -0.45], [-1.05, 0.45], [1.05, 0.45]]) L.add(box(0.06, 0.7, 0.06, x, -0.74, z), pale);
 
   const d = group("duck", -Math.PI / 2 + 0.42);
@@ -132,6 +134,8 @@ export async function table(fonts: { hand: string; hebrew: string; serif: string
   L.add(box(0.036, 0.036, 0.012, 0, 0.12, 0), pale, [0, 0, 0], eye);
   L.add(can(0.011, 0.011, 0.016, 0, 0, 0).rotateX(Math.PI / 2), black, [0, 0.138, 0.004], eye);
   L.add(tube([[0, 0.12, -0.005], [0.01, 0.09, -0.05], [0, 0.04, -0.06]], 0.004, 16), pale, [0, 0, 0], eye);
+
+  group("knit", 0.07).add(knit.group);
 
   // ONSC: a stack of paper, and the phone reading it.
   const F = group("forms", 0.1);
@@ -215,6 +219,7 @@ export async function table(fonts: { hand: string; hebrew: string; serif: string
 
   L.tick = (t, dt) => {
     duck.pose(t, dt);
+    knit.tick(dt);
     for (const q of leaves) q.m.rotation.x = q.x + Math.sin(t * 0.8 + q.k) * 0.035;
     voice.uniforms.uPick.value = -1;
     const beat = 0.5 + 0.5 * Math.sin(t * 5.3) * Math.sin(t * 1.7);
@@ -223,5 +228,5 @@ export async function table(fonts: { hand: string; hebrew: string; serif: string
     steam.uniforms.uTime.value = t;
     ball.rotation.y = t * 0.15;
   };
-  return Object.assign(L, { duck, voice, props });
+  return Object.assign(L, { duck, voice, knit, props });
 }

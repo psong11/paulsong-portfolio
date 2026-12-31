@@ -63,7 +63,7 @@ export default function HomePage() {
         <details className="text-ink-muted">
           <summary className="cursor-pointer">What the pictures are made of</summary>
           <p className="mt-3 max-w-[60ch] text-[1rem] leading-relaxed">
-            Everything in the zoom is drawn live in your browser. Coastlines and relief are from Natural Earth; habitats from RESOLVE Ecoregions 2017 (CC BY 4.0), by way of Relievo. Bentonville&rsquo;s streets and buildings are &copy; <a className="underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; its gas mains are my own reconstruction from Odorless. The robot is the <a className="underline" href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> CAD (Apache 2.0). Caffeine&rsquo;s shape is PubChem&rsquo;s.
+            Everything in the zoom is drawn live in your browser. Coastlines and relief are from Natural Earth; habitats from RESOLVE Ecoregions 2017 (CC BY 4.0), by way of Relievo. Bentonville&rsquo;s streets and buildings are &copy; <a className="underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; its gas mains are my own reconstruction from Odorless. The robot is the <a className="underline" href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> CAD (Apache 2.0). The knitting follows Madeja&rsquo;s own stitch paths, in colors sampled from Malabrigo&rsquo;s photos of Rios. Caffeine&rsquo;s shape is PubChem&rsquo;s.
           </p>
         </details>
       </footer>

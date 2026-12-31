@@ -152,6 +152,18 @@ export const PROJECTS: Project[] = [
     thumbnail: "/thumbnails/valence.jpg", // caffeine, from the live app
   },
   {
+    slug: "madeja",
+    title: "Madeja",
+    tagline:
+      "Pick a real yarn, describe a pattern in plain words, and see it knit in 3D, down to the fiber.",
+    why: "I love to knit, and hand-dyed yarn keeps its secrets until the piece is done. Madeja (Spanish for skein) lays a path for the yarn through every stitch, in colors sampled from Malabrigo\u2019s own photos, so you can see a project before you cast on.",
+    tags: ["TypeScript", "React", "three.js", "WebGL 2"],
+    status: "shipped",
+    accent: "#6d7a35", // Ivy, the green of the scarf that started it
+    liveUrl: "https://madeja.paulsong.dev",
+    thumbnail: "/thumbnails/madeja.jpg", // a cable scarf in Rios Ivy, from the live app
+  },
+  {
     slug: "kepler452b",
     title: "kepler452b",
     tagline:

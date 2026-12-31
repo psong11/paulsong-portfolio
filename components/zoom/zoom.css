@@ -38,6 +38,11 @@
 .zoom .verse button[aria-pressed="true"] { background: #f1d99a; }
 .zoom .verse p { min-height: 3em; margin-top: 8px; }
 .zoom .verse i { color: var(--color-ink); font-weight: 600; margin-right: .3em; }
+.zoom .dyes { display: flex; gap: 8px; }
+.zoom .dyes button { position: relative; width: 46px; height: 44px; cursor: pointer; background: linear-gradient(105deg, var(--dye)); transform: rotate(0); }
+.zoom .dyes button::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(105deg, rgb(36 29 22 / .34) 0 1px, transparent 1px 6px); }
+.zoom .dyes button[aria-pressed="true"] { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.zoom .dyes + p { margin-top: 8px; }
 .zoom .end { min-height: 175vh; align-items: flex-end; justify-content: center; padding-bottom: 6vh; }
 .zoom .end .card { width: min(620px, 100%); text-align: center; }
 .zoom .end .card p { text-wrap: balance; }
@@ -90,7 +95,7 @@
   .zoom .hero nav { gap: 4px 15px; }
   .zoom .verse > div { font-size: 26px; flex-wrap: nowrap; }
   .zoom .verse button { padding: 0 3px; min-height: 44px; }
-  .zoom-stage[data-chapter="10"] .ruler { opacity: 0; pointer-events: none; }
+  .zoom-stage[data-chapter="11"] .ruler { opacity: 0; pointer-events: none; }
   .ruler { top: 12px; bottom: auto; height: 44vh; width: 60px; }
   .ruler span { display: none; }
   .zoom .tag, .zoom-stage[data-chapter="0"] .tag { font-size: 13px; }

@@ -51,7 +51,7 @@ function ArtCard({
   );
 
   return (
-    <figure className="flex flex-col">
+    <figure id={piece.id} className="flex scroll-mt-10 flex-col">
       {image}
       {padCaption && <div aria-hidden className="hidden h-8 sm:block" />}
 
