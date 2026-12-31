@@ -1,63 +1,54 @@
 import Image from "next/image";
+import { NOW, NOW_READING } from "@/content/now";
 import type { PathStop } from "@/content/path";
 
-// One stop per hairline row, mirroring the reading shelf's rhythm: years in
-// the mono margin, the stop itself in serif, the lesson set off in moss —
-// the timeline reads as a sentence, not a résumé.
-function StopRow({ stop }: { stop: PathStop }) {
-  const { years, org, role, lesson, detail, logo } = stop;
-
-  return (
-    <div className="grid grid-cols-1 gap-1 border-t border-line-soft py-5 last:border-b sm:grid-cols-[7rem_1fr] sm:gap-6">
-      <span className="pt-0.5 font-mono text-[0.7rem] tracking-[0.1em] text-ink-faint">
-        {years}
-      </span>
-      <div>
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          {logo && (
-            <Image
-              src={logo}
-              alt=""
-              aria-hidden
-              width={28}
-              height={28}
-              className="h-7 w-7 shrink-0 self-center rounded-sm object-contain"
-            />
-          )}
-          <span className="font-serif text-lg font-semibold text-ink">{org}</span>
-          <span className="font-serif text-[0.9rem] font-semibold italic text-ink-muted">
-            {role}
-          </span>
-          <span className="font-serif text-[0.95rem] italic text-leaf sm:ml-auto">
-            {lesson}
-          </span>
-        </div>
-        {detail && (
-          <p className="mt-1.5 font-mono text-[0.7rem] leading-relaxed text-ink-faint">
-            {detail}
-          </p>
-        )}
-      </div>
-    </div>
-  );
-}
-
+// Me on the left, holding still; the stops go by on the right.
 export function PathTimeline({ stops }: { stops: PathStop[] }) {
   if (stops.length === 0) return null;
+  const now: [string, React.ReactNode][] = [
+    ["Now", <><span className="text-ink-faint">{NOW.wayback.map((p) => `${p} → `).join("")}</span><span className="text-ink">{NOW.now}</span></>],
+    ["Building", NOW.building],
+    ["Reading", NOW_READING],
+  ];
 
   return (
-    <section className="mt-24">
-      <header className="max-w-2xl">
-        <p className="label">Path</p>
-        <h2 className="mt-4 font-serif text-2xl font-medium leading-tight text-ink sm:text-3xl">
-          The road so far, and what each stop taught.
-        </h2>
-      </header>
-
-      <div className="mt-8">
-        {stops.map((stop) => (
-          <StopRow key={`${stop.years}-${stop.org}`} stop={stop} />
-        ))}
+    <section className="part">
+      <h2 className="head">The road so far, and what each stop taught.</h2>
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-20">
+        <aside className="self-start lg:sticky lg:top-10">
+          <Image
+            src="/paul-grad-portrait.jpg"
+            alt="Paul Song at Harvard commencement — smiling in cap and gown in front of a crimson Veritas banner."
+            width={1018}
+            height={1600}
+            sizes="(max-width: 1024px) 70vw, 320px"
+            className="aspect-[4/5] w-full max-w-[320px] object-cover object-[50%_88%]"
+          />
+          <dl className="mt-6 grid max-w-[320px] gap-3.5 font-serif text-[1.05rem] leading-snug">
+            {now.filter(([, v]) => v).map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-[0.95rem] text-leaf">{k}</dt>
+                <dd className="italic text-ink-muted">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+        <ol className="font-serif">
+          {stops.map((s) => (
+            <li key={`${s.years}-${s.org}-${s.role}`} className="grid grid-cols-1 gap-x-8 gap-y-1 border-t border-line py-6 last:border-b sm:grid-cols-[6.2rem_1fr]">
+              <span className="pt-1 text-[1.1rem] tabular-nums lining-nums text-ink-muted">{s.years}</span>
+              <div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {s.logo && <Image src={s.logo} alt="" aria-hidden width={30} height={30} className="h-[30px] w-[30px] shrink-0 object-contain" />}
+                  <h3 className="text-[1.45rem] font-semibold leading-tight tracking-tight text-ink">{s.org}</h3>
+                  <span className="text-[1.05rem] font-semibold italic text-ink-muted">{s.role}</span>
+                </div>
+                <p className="mt-1.5 text-[1.15rem] italic text-leaf">{s.lesson}</p>
+                {s.detail && <p className="mt-1 max-w-[62ch] text-[1.02rem] leading-relaxed text-ink-muted">{s.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

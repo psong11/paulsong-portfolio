@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { PROJECTS } from "@/content/projects";
 import { PATH } from "@/content/path";
 import { COMMUNITY } from "@/content/community";
@@ -7,8 +6,8 @@ import { ART } from "@/content/art";
 import { FILMS } from "@/content/films";
 import { BOOKS } from "@/content/books";
 import { INFLUENCES } from "@/content/influences";
-import { NOW, NOW_READING } from "@/content/now";
-import { ProjectCard } from "@/components/project-card";
+import { ZoomStory } from "@/components/zoom/zoom-story";
+import { ProjectIndex } from "@/components/project-index";
 import { PathTimeline } from "@/components/path-timeline";
 import { CommunitySection } from "@/components/community-section";
 import { Toolbox } from "@/components/toolbox";
@@ -22,117 +21,10 @@ import { InfluenceList } from "@/components/influence-list";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-6 pb-20 pt-10 sm:pb-28 sm:pt-12">
-      {/* Masthead — name, thesis, and paragraph stacked left; contact links
-          pinned to the photo's bottom edge, per the notebook sketch */}
-      <header className="mt-2 flex flex-col-reverse gap-8 sm:mt-4 sm:flex-row sm:items-stretch sm:justify-between sm:gap-10">
-        <div className="flex max-w-2xl flex-col sm:justify-between">
-          <div>
-            <h1 className="font-serif text-4xl font-medium leading-[1.05] tracking-tight text-ink sm:text-5xl">
-              <span className="inline-block border-b-[3px] border-ink pb-1.5">
-                Paul Song
-              </span>
-            </h1>
-            <p className="mt-6 font-serif text-2xl font-medium tracking-tight text-ink sm:text-[1.75rem]">
-              Old systems, made new.
-            </p>
-            <p className="mt-5 font-serif text-lg leading-relaxed text-ink-muted">
-              A nature center&rsquo;s paper archive, a city&rsquo;s gas network,
-              a farm with no sensing budget, a droid on my kitchen table — I
-              rebuild the infrastructure people lean on, from the metal up.
-              Every project below started with a real problem and a person it
-              mattered to.
-            </p>
-            {/* The "Now" block — a dated field-note filling the hero's quiet
-                middle: where I am, what I'm building, what I'm reading. */}
-            <dl className="mt-9 space-y-2.5">
-              {(
-                [
-                  // The trail before Bentonville fades back; where I am now
-                  // arrives in full ink — coast to coast to heartland.
-                  [
-                    "Now",
-                    <>
-                      <span className="text-ink-faint">
-                        {NOW.wayback.map((place) => `${place} → `).join("")}
-                      </span>
-                      <span className="text-ink">{NOW.now}</span>
-                    </>,
-                  ],
-                  ["Building", NOW.building],
-                  ["Reading", NOW_READING],
-                ] as [string, React.ReactNode][]
-              )
-                .filter(([, value]) => value)
-                .map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4"
-                  >
-                    <dt className="label !text-leaf">{label}</dt>
-                    <dd className="m-0 font-serif text-[0.98rem] italic text-ink-muted">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-            </dl>
-          </div>
-          <nav
-            aria-label="Contact"
-            className="mt-8 flex gap-5 font-mono text-[0.7rem] uppercase tracking-[0.15em] sm:mt-0"
-          >
-            <a
-              href="https://github.com/psong11"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink transition-colors hover:text-leaf"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/paulsong24/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink transition-colors hover:text-leaf"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="mailto:paulsong24@gmail.com"
-              className="text-ink transition-colors hover:text-leaf"
-            >
-              Email
-            </a>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink transition-colors hover:text-leaf"
-            >
-              Resume
-            </a>
-          </nav>
-        </div>
-        <Image
-          src="/paul-grad-portrait.jpg"
-          alt="Paul Song at Harvard commencement — smiling in cap and gown in front of a crimson Veritas banner."
-          width={1018}
-          height={1600}
-          priority
-          sizes="(max-width: 640px) 90vw, 288px"
-          className="w-60 shrink-0 self-start rounded-lg border border-line object-cover sm:w-72 sm:self-auto"
-        />
-      </header>
-
-      {/* Project grid */}
-      <section className="mt-16">
-        <p className="label">Selected work</p>
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
+    <main>
+      <ZoomStory />
+      <div className="after pb-16">
+      <ProjectIndex projects={PROJECTS} />
 
       {/* Path */}
       <PathTimeline stops={PATH} />
@@ -142,12 +34,6 @@ export default function HomePage() {
 
       {/* Toolbox */}
       <Toolbox clusters={TOOLBOX} />
-
-      {/* Away from the screen — the quiet second half */}
-      <div className="mt-28 flex items-center gap-4">
-        <span className="label">Away from the screen</span>
-        <span className="h-px flex-1 bg-line-soft" aria-hidden />
-      </div>
 
       {/* Outside — the photo wall */}
       <OutsideGallery photos={OUTSIDE} />
@@ -169,11 +55,19 @@ export default function HomePage() {
       {/* <GradSchoolNote /> */}
 
       {/* Footer */}
-      <footer className="mt-24 border-t border-line-soft pt-6">
-        <p className="label">
-          {PROJECTS.length} projects · more in the works
+      <footer className="part flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4 font-serif text-[1.1rem]">
+        <p>
+          Say hello at{" "}
+          <a href="mailto:paulsong24@gmail.com" className="text-ink underline underline-offset-4">paulsong24@gmail.com</a>
         </p>
+        <details className="text-ink-muted">
+          <summary className="cursor-pointer">What the pictures are made of</summary>
+          <p className="mt-3 max-w-[60ch] text-[1rem] leading-relaxed">
+            Everything in the zoom is drawn live in your browser. Coastlines and relief are from Natural Earth; habitats from RESOLVE Ecoregions 2017 (CC BY 4.0), by way of Relievo. Bentonville&rsquo;s streets and buildings are &copy; <a className="underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; its gas mains are my own reconstruction from Odorless. The robot is the <a className="underline" href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> CAD (Apache 2.0). Caffeine&rsquo;s shape is PubChem&rsquo;s.
+          </p>
+        </details>
       </footer>
+      </div>
     </main>
   );
 }

@@ -45,7 +45,7 @@ export function ArtStack({
         type="button"
         onClick={shuffle}
         aria-label="Shuffle to the photo behind"
-        className="group relative block w-full cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf"
+        className="group relative block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-clay"
         style={{ aspectRatio }}
       >
         {photos.map((photo, i) => {
@@ -60,7 +60,7 @@ export function ArtStack({
               key={photo.src}
               className={`absolute inset-0 transition-transform duration-300 ease-out motion-reduce:transition-none ${matClass} ${pos}`}
             >
-              <div className="relative h-full w-full overflow-hidden rounded-sm">
+              <div className="relative h-full w-full overflow-hidden">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
@@ -76,7 +76,7 @@ export function ArtStack({
       {photos.length > 1 && (
         <p
           aria-hidden
-          className="mt-4 text-center font-mono text-[0.68rem] leading-4 text-ink-faint"
+          className="mt-4 text-center font-serif text-[0.95rem] italic leading-4 text-ink-muted"
         >
           click to shuffle
         </p>

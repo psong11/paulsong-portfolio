@@ -6,14 +6,10 @@ function ClusterCard({ cluster }: { cluster: ToolCluster }) {
   const { name, terms, receipts } = cluster;
 
   return (
-    <div className="flex flex-col gap-2">
-      <h3 className="font-serif text-lg font-medium text-ink">{name}</h3>
-      <p className="font-mono text-[0.72rem] leading-relaxed text-ink-muted">
-        {terms.join(" · ")}
-      </p>
-      <p className="mt-auto pt-1 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-leaf">
-        receipts — {receipts.join(" · ")}
-      </p>
+    <div className="border-t border-line pt-5 font-serif">
+      <h3 className="text-[1.45rem] font-medium leading-tight text-ink">{name}</h3>
+      <p className="mt-2.5 text-[1.05rem] leading-relaxed">{terms.join(", ")}</p>
+      <p className="mt-2.5 text-[1.05rem] italic text-leaf">See {receipts.join(", ")}</p>
     </div>
   );
 }
@@ -22,19 +18,18 @@ export function Toolbox({ clusters }: { clusters: ToolCluster[] }) {
   if (clusters.length === 0) return null;
 
   return (
-    <section className="mt-24">
+    <section className="part">
       <header className="max-w-2xl">
-        <p className="label">Toolbox</p>
-        <h2 className="mt-4 font-serif text-2xl font-medium leading-tight text-ink sm:text-3xl">
+        <h2 className="head">
           The tools, with receipts.
         </h2>
-        <p className="mt-3 font-serif text-base leading-relaxed text-ink-muted">
+        <p className="lede">
           Only what I&rsquo;ve actually shipped with — every cluster points
           back at the work above that proves it.
         </p>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {clusters.map((cluster) => (
           <ClusterCard key={cluster.name} cluster={cluster} />
         ))}

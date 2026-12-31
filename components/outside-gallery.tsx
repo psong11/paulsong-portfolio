@@ -8,13 +8,12 @@ export function OutsideGallery({ photos }: { photos: OutsidePhoto[] }) {
   if (photos.length === 0) return null;
 
   return (
-    <section className="mt-24">
+    <section className="part">
       <header className="max-w-2xl">
-        <p className="label">Outside</p>
-        <h2 className="mt-4 font-serif text-2xl font-medium leading-tight text-ink sm:text-3xl">
+        <h2 className="head">
           I love exploring new places and learning new systems.
         </h2>
-        <p className="mt-3 font-serif text-base leading-relaxed text-ink-muted">
+        <p className="lede">
           From hiking Ozark bluffs, catching trout on the White River, and
           foraging morels on the forest floor to learning about supply chain
           logistics and hydroponics, it is incredible how technology has also
@@ -22,18 +21,18 @@ export function OutsideGallery({ photos }: { photos: OutsidePhoto[] }) {
         </p>
       </header>
 
-      <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
+      <div className="mt-10 columns-2 gap-4 sm:gap-6 lg:columns-3">
         {photos.map((photo) => (
-          <figure key={photo.id} className="mb-6 break-inside-avoid">
+          <figure key={photo.id} className="mb-8 break-inside-avoid">
             <Image
               src={photo.src}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="h-auto w-full rounded-lg border border-line"
+              sizes="(max-width: 1024px) 50vw, 33vw"
+              className="h-auto w-full"
             />
-            <figcaption className="mt-1.5 font-mono text-[0.68rem] leading-relaxed text-ink-faint">
+            <figcaption className="mt-2 font-serif text-[1.02rem] italic leading-snug text-ink-muted">
               {photo.caption}
             </figcaption>
           </figure>

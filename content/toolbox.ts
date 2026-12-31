@@ -44,7 +44,7 @@ export const TOOLBOX: ToolCluster[] = [
       "digital twins",
       "WiFi provisioning",
     ],
-    receipts: ["kepler452b", "wy2z", "Gas Simulator"],
+    receipts: ["kepler452b", "wy2z", "Odorless"],
   },
   {
     name: "Product",

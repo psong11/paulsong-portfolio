@@ -1,37 +1,26 @@
 import { type Influence } from "@/content/influences";
 
-// Pure typography, like the reading shelf — no posters, no covers. A
-// compact grid of title + mono tag; the mix of mediums (films, cartoons,
-// games, a card set) is the charm, so each one names its own.
+// One long breath of titles, the way you'd rattle them off to a friend.
 export function InfluenceList({ influences }: { influences: Influence[] }) {
   if (influences.length === 0) return null;
 
   return (
-    <section className="mt-24">
-      <header className="max-w-2xl">
-        <p className="label">Formative canon</p>
-        <h2 className="mt-4 font-serif text-2xl font-medium leading-tight text-ink sm:text-3xl">
-          The movies (and shows, and games) that left a mark.
-        </h2>
-        <p className="mt-3 font-serif text-base leading-relaxed text-ink-muted">
+    <section className="part">
+      <header className="max-w-3xl">
+        <h2 className="head">The movies (and shows, and games) that left a mark.</h2>
+        <p className="lede">
           Kind machines, wild creatures, and tinkerers fixing broken worlds
           with whatever&rsquo;s on hand &mdash; everything I build now was
-          rehearsed somewhere in this grid first.
+          rehearsed somewhere in this list first.
         </p>
       </header>
-
-      <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
-        {influences.map((influence) => (
-          <div key={influence.title}>
-            <p className="font-serif text-lg leading-snug text-ink-soft">
-              {influence.title}
-            </p>
-            <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-ink-faint">
-              {influence.medium}
-            </p>
-          </div>
+      <ul className="mt-10 flex flex-wrap items-baseline gap-x-7 gap-y-2.5 font-serif">
+        {influences.map((x) => (
+          <li key={x.title} className="text-[clamp(1.35rem,2.3vw,2rem)] leading-tight tracking-tight text-ink">
+            {x.title} <span className="whitespace-nowrap text-[0.95rem] italic tracking-normal lining-nums text-ink-muted">{x.medium.replace(" · ", ", ").toLowerCase().replace("andy weir", "Andy Weir").replace("magic: the gathering", "Magic: The Gathering")}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

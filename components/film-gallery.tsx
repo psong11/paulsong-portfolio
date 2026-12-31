@@ -13,29 +13,29 @@ function FilmCard({ film }: { film: Film }) {
         preload="none"
         poster={poster}
         aria-label={title}
-        className="aspect-video w-full rounded-lg border border-line-soft bg-black"
+        className="aspect-video w-full bg-black"
       >
         <source src={src} type="video/mp4" />
       </video>
 
       <figcaption className="mt-3 flex items-baseline justify-between gap-3">
-        <span className="font-serif text-[0.95rem] italic text-ink-soft">
+        <span className="font-serif text-[1.2rem] italic leading-tight text-ink">
           {title}
         </span>
-        {silent && <span className="label shrink-0">silent</span>}
+        {silent && <span className="shrink-0 font-serif text-[1.02rem] text-ink-muted">Silent</span>}
       </figcaption>
-      <p className="mt-1 font-mono text-[0.7rem] text-ink-faint">{medium}</p>
+      <p className="mt-1 font-serif text-[1.02rem] text-ink-muted">{medium}</p>
 
       {bts && (
         <div className="mt-4">
-          <p className="label mb-2">Behind the scenes</p>
+          <p className="mb-2 font-serif text-[1.02rem] italic text-ink-muted">Behind the scenes</p>
           <Image
             src={bts.src}
             alt={bts.alt}
             width={bts.width}
             height={bts.height}
             sizes="(max-width: 640px) 100vw, 50vw"
-            className="h-auto w-full rounded-lg border border-line-soft"
+            className="h-auto w-full"
           />
         </div>
       )}
@@ -47,13 +47,12 @@ export function FilmGallery({ films }: { films: Film[] }) {
   if (films.length === 0) return null;
 
   return (
-    <section className="mt-24">
+    <section className="part">
       <header className="max-w-2xl">
-        <p className="label">Stop-motion</p>
-        <h2 className="mt-4 font-serif text-2xl font-medium leading-tight text-ink sm:text-3xl">
+        <h2 className="head">
           Frame by frame, by hand.
         </h2>
-        <p className="mt-3 font-serif text-base leading-relaxed text-ink-muted">
+        <p className="lede">
           Two short films from a stop-motion class &mdash; Harvard&rsquo;s Art,
           Film &amp; Visual Studies department, spring 2023.
         </p>

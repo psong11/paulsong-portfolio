@@ -2,44 +2,22 @@ import type { CommunityEntry } from "@/content/community";
 import { ArtStack } from "@/components/art-stack";
 
 const MAT =
-  "rounded-lg border border-line bg-[#fffdf8] p-3 shadow-[0_1px_3px_rgba(31,27,22,0.08)]";
+  "border border-line bg-[#fffdf8] p-3 shadow-[0_1px_3px_rgba(31,27,22,0.08)]";
 
-// Entries with photos get a full row: a shuffleable card stack (same
-// interaction as the art gallery) beside the story. Entries without photos
-// fall back to the Path's hairline-row rhythm below.
-function PhotoRow({ entry }: { entry: CommunityEntry }) {
+// Photos lead, big enough to see faces. Same shuffleable stack as the art.
+function PhotoRow({ entry, flip }: { entry: CommunityEntry; flip: boolean }) {
   const { org, role, years, story, detail, photos, box } = entry;
 
   return (
-    <div className="grid grid-cols-1 gap-6 border-t border-line-soft py-8 sm:grid-cols-[19rem_1fr] sm:gap-10">
-      <div className="self-start">
-        <ArtStack
-          photos={photos!}
-          aspectRatio={box ? box.width / box.height : 4 / 3}
-          sizes="(max-width: 640px) 100vw, 304px"
-          matClass={MAT}
-        />
+    <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
+      <div className={flip ? "md:order-2" : ""}>
+        <ArtStack photos={photos!} aspectRatio={box ? box.width / box.height : 4 / 3} sizes="(max-width: 768px) 100vw, 560px" matClass={MAT} />
       </div>
-      <div>
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="font-serif text-lg font-semibold text-ink">
-            {org}
-          </span>
-          <span className="font-serif text-[0.9rem] font-semibold italic text-ink-muted">
-            {role}
-          </span>
-          <span className="font-mono text-[0.7rem] tracking-[0.1em] text-ink-faint sm:ml-auto">
-            {years}
-          </span>
-        </div>
-        <p className="mt-3 font-serif text-base leading-relaxed text-ink-muted">
-          {story}
-        </p>
-        {detail && (
-          <p className="mt-3 font-mono text-[0.7rem] leading-relaxed text-ink-faint">
-            {detail}
-          </p>
-        )}
+      <div className="font-serif">
+        <h3 className="text-[1.9rem] font-medium leading-[1.1] tracking-tight text-ink text-balance">{org}</h3>
+        <p className="mt-2 text-[1.1rem] italic text-ink-muted">{role}, <span className="lining-nums">{years}</span></p>
+        <p className="mt-4 max-w-[52ch] text-[1.15rem] leading-relaxed text-pretty">{story}</p>
+        {detail && <p className="mt-3 max-w-[52ch] text-[0.98rem] leading-relaxed text-ink-muted">{detail}</p>}
       </div>
     </div>
   );
@@ -49,23 +27,10 @@ function QuietRow({ entry }: { entry: CommunityEntry }) {
   const { org, role, years, story } = entry;
 
   return (
-    <div className="grid grid-cols-1 gap-1 border-t border-line-soft py-5 sm:grid-cols-[7rem_1fr] sm:gap-6">
-      <span className="pt-0.5 font-mono text-[0.7rem] tracking-[0.1em] text-ink-faint">
-        {years}
-      </span>
-      <div>
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="font-serif text-lg font-semibold text-ink">
-            {org}
-          </span>
-          <span className="font-serif text-[0.9rem] font-semibold italic text-ink-muted">
-            {role}
-          </span>
-        </div>
-        <p className="mt-1.5 font-serif text-[0.95rem] leading-relaxed text-ink-muted">
-          {story}
-        </p>
-      </div>
+    <div className="border-t border-line pt-5 font-serif">
+      <h3 className="text-[1.45rem] font-medium leading-tight text-ink">{org}</h3>
+      <p className="mt-1 text-[1.05rem] italic text-ink-muted">{role}, <span className="lining-nums">{years}</span></p>
+      <p className="mt-2 text-[1.05rem] leading-relaxed">{story}</p>
     </div>
   );
 }
@@ -77,27 +42,23 @@ export function CommunitySection({ entries }: { entries: CommunityEntry[] }) {
   const quiet = entries.filter((e) => !e.photos || e.photos.length === 0);
 
   return (
-    <section className="mt-24">
+    <section className="part">
       <header className="max-w-2xl">
-        <p className="label">Community</p>
-        <h2 className="mt-4 font-serif text-2xl font-medium leading-tight text-ink sm:text-3xl">
+        <h2 className="head">
           Serving and building community.
         </h2>
-        <p className="mt-3 font-serif text-base leading-relaxed text-ink-muted">
+        <p className="lede">
           An orchestra, a culture show, a craft table — different rooms, same
           job: make a place people want to show up to, then say yes to
           whatever it needs.
         </p>
       </header>
 
-      <div className="mt-8">
-        {withPhotos.map((entry) => (
-          <PhotoRow key={entry.id} entry={entry} />
-        ))}
-        {quiet.map((entry) => (
-          <QuietRow key={entry.id} entry={entry} />
-        ))}
-        <div className="border-t border-line-soft" aria-hidden />
+      <div className="mt-14 flex flex-col gap-20 md:gap-24">
+        {withPhotos.map((entry, i) => <PhotoRow key={entry.id} entry={entry} flip={i % 2 === 1} />)}
+      </div>
+      <div className="mt-20 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
+        {quiet.map((entry) => <QuietRow key={entry.id} entry={entry} />)}
       </div>
     </section>
   );

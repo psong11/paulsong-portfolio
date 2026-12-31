@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
     slug: "wy2z",
     title: "wy2z",
     tagline:
-      "A four-device lab that kept three plants alive, unattended, for five weeks.",
+      "A four-device lab built to look after three plants while I was out of town.",
     why: "Care for living things, and a small answer to food insecurity — a Pi, a camera, and Claude watching a tomato while I was a thousand miles away.",
     tags: ["Raspberry Pi", "Jetson", "ESP32", "Claude vision", "Supabase"],
     status: "shipped",
@@ -67,15 +67,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "bentonville-gas-simulator",
-    title: "Bentonville Gas Simulator",
+    title: "Odorless",
     tagline:
-      "A real-time digital twin of a city gas network, with physics-based leak detection.",
-    why: "Born from the December 2025 Bentonville gas scare — a question about whether we can understand and prevent infrastructure failures before they become crises.",
-    tags: ["FastAPI", "React", "WebSockets", "Darcy-Weisbach"],
+      "The gas network under Bentonville, as a story you scroll and a simulator you can run.",
+    why: "In December 2025 a smell emptied part of my town, and there was no leak. Odorless shows why a modern gas network still depends on people\u2019s noses, then hands over the controls.",
+    tags: ["TypeScript", "three.js", "Compressible flow", "Public GIS data"],
     status: "shipped",
     accent: "#b3532f", // flame clay
-    liveUrl: "https://bentonville-gas-simulator.vercel.app",
-    thumbnail: "/thumbnails/bentonville-gas-simulator.jpg", // network map: source hub, leaks, sensor nodes
+    liveUrl: "https://bentonville-gas-sim.vercel.app",
+    thumbnail: "/thumbnails/bentonville-gas-simulator.jpg", // the opening view, from the live app
   },
   {
     slug: "ezra",
