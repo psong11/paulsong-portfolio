@@ -45,7 +45,7 @@ export const COMMUNITY: CommunityEntry[] = [
   {
     id: "treehouse-cobblestone",
     org: "Treehouse Pantry & Cobblestone Farms",
-    short: "Cobblestone Farms",
+    short: "Cobblestone",
     role: "Volunteer",
     years: "2026 –",
     story:

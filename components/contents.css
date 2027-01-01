@@ -1,7 +1,7 @@
 /* The rail answers the ruler: size on the right, place on the left. */
 .rail, .bar, .sheet { font-family: var(--font-serif); color: var(--color-ink); }
-.rail { display: none; position: fixed; z-index: 20; left: 30px; top: 7vh; bottom: 7vh; width: 150px; pointer-events: none; font-size: 15.5px; line-height: 1; }
-.rail::before { content: ""; position: absolute; z-index: -1; inset: -7vh 0 -7vh -30px; width: 172px; background: linear-gradient(90deg, var(--color-paper) 78%, transparent); opacity: 0; transition: opacity .5s; }
+.rail { display: none; position: fixed; z-index: 20; left: 20px; top: 7vh; bottom: 7vh; width: 130px; pointer-events: none; font-size: 15.5px; line-height: 1; }
+.rail::before { content: ""; position: absolute; z-index: -1; inset: -7vh 0 -7vh -20px; width: 140px; background: linear-gradient(90deg, var(--color-paper) 78%, transparent); opacity: 0; transition: opacity .5s; }
 .rail[data-story]::before { opacity: 1; }
 .rail ol { display: flex; flex-direction: column; height: 100%; }
 .rail li { position: relative; flex-basis: 27px; min-height: 0; }
@@ -12,7 +12,7 @@
 .rail li[data-past]::before, .rail li:has([aria-current])::before { background: var(--color-ink); }
 .rail li i { position: absolute; left: 0; width: 7px; height: 1px; background: var(--color-ink); opacity: .5; }
 .rail li[data-past] i { opacity: 1; }
-.rail a { position: absolute; left: 6px; top: -14px; padding: 6px 10px 7px 12px; white-space: nowrap; color: var(--color-ink-muted); pointer-events: auto; transition: color .2s; }
+.rail a { position: absolute; left: 6px; top: -14px; padding: 6px 8px 7px 9px; white-space: nowrap; color: var(--color-ink-muted); pointer-events: auto; transition: color .2s; }
 .rail li[data-past] a { color: var(--color-ink-soft); }
 .rail a:hover, .rail a[aria-current] { color: var(--color-ink); }
 .rail a[aria-current] { font-weight: 600; }
@@ -25,13 +25,13 @@
 .rail .marker, .rail .aim { position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; }
 .rail .marker { transition: transform .3s ease-out; }
 .rail .marker::before { content: ""; position: absolute; left: -5.5px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-clay); }
-.rail .marker span, .rail .aim span { position: absolute; left: 18px; top: 0; transform: translateY(-50%); width: max-content; max-width: 128px; font-size: 14.5px; font-style: italic; line-height: 1.05; color: var(--color-clay); transition: opacity .15s; animation: rail-name .3s ease-out; }
+.rail .marker span, .rail .aim span { position: absolute; left: 15px; top: 0; transform: translateY(-50%); width: max-content; max-width: 108px; font-size: 14.5px; font-style: italic; line-height: 1.05; color: var(--color-clay); transition: opacity .15s; animation: rail-name .3s ease-out; }
 .rail .marker[data-quiet] span { opacity: 0; }
 .rail .aim::before { content: ""; position: absolute; left: 0; top: -.5px; width: 14px; height: 1.5px; background: var(--color-clay); }
 .rail .aim span { animation: none; color: var(--color-ink); }
 @keyframes rail-name { from { opacity: 0; } }
 
-.peek { position: absolute; z-index: 5; left: 108px; top: -22px; padding-left: 14px; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity .16s, transform .22s ease-out, visibility 0s .2s; }
+.peek { position: absolute; z-index: 5; left: 98px; top: -22px; padding-left: 14px; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity .16s, transform .22s ease-out, visibility 0s .2s; }
 .peek[data-low] { top: auto; bottom: calc(100% - 26px); }
 .peek[data-on] { opacity: 1; visibility: visible; transform: none; transition-delay: .09s, .09s, .09s; }
 .peek > div { position: relative; width: max-content; max-width: 316px; padding: 12px 14px 12px; background: var(--color-card); border: 1.5px solid var(--color-ink); }

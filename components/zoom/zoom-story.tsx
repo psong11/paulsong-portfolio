@@ -106,7 +106,7 @@ export function ZoomStory() {
         <header className="hero">
           <div data-card>
             <h1>Paul Song</h1>
-            <p className="thesis">Old systems, made new.</p>
+            <p className="thesis">I build things to understand them.</p>
             <p>The search for truth has led me to some interesting places: the gas pipes under my town, a small farm, the first page of Genesis in Hebrew. It turns out the Truth is all around me.</p>
             <p>Scroll to see what I&rsquo;ve built along the way.</p>
             <nav aria-label="Contact">{LINKS.map(([t, h]) => <a key={t} href={h} {...out(h)}>{t}</a>)}</nav>

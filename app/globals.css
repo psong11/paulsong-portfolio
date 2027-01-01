@@ -251,7 +251,7 @@ body {
 }
 @media (min-width: 1180px) and (min-height: 560px) {
   :root {
-    --inset: clamp(186px, 13.4vw, 214px);
+    --inset: clamp(148px, 10.4vw, 164px);
   }
 }
 .after {
@@ -261,6 +261,13 @@ body {
 .after > * {
   max-width: 1240px;
   margin-inline: auto;
+}
+/* Beside the rail, everything hangs from one left edge, however wide the screen. */
+@media (min-width: 1180px) and (min-height: 560px) {
+  .after > * {
+    max-width: 1400px;
+    margin-left: 0;
+  }
 }
 .after > .part:first-child {
   padding-top: clamp(56px, 7vw, 96px);

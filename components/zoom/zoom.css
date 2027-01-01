@@ -12,7 +12,7 @@
 .zoom .hero { height: 165vh; padding: 0 var(--edge) 0 var(--inset); }
 .zoom .hero > div { height: 100vh; height: 100svh; width: min(560px, 100%); padding: clamp(28px, 7vh, 76px) 0 clamp(24px, 5vh, 52px); display: flex; flex-direction: column; }
 .zoom h1 { font-size: clamp(76px, 11.6vw, 190px); line-height: .82; font-weight: 500; letter-spacing: -.045em; color: var(--color-ink); margin-left: -.04em; white-space: nowrap; }
-.zoom .thesis { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -.02em; color: var(--color-ink); margin: auto 0 .55em; }
+.zoom .thesis { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -.02em; color: var(--color-ink); margin: auto 0 .55em; max-width: 11em; text-wrap: balance; }
 .zoom .hero p:not(.thesis) { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; max-width: 24.5em; text-wrap: balance; }
 .zoom .hero p:not(.thesis) + p { margin-top: .55em; }
 .zoom .hero nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; font-size: 17px; }
@@ -110,6 +110,7 @@
 }
 @media (max-width: 859px) and (max-height: 720px) {
   .zoom .down { display: none; }
+  .zoom .thesis { font-size: 22px; max-width: none; }
   .zoom .hero p:not(.thesis) { font-size: 15.5px; line-height: 1.4; }
   .zoom .hero nav { font-size: 16px; gap: 4px 12px; margin-top: 12px; }
   .zoom .hero > div { padding-bottom: 20px; }
