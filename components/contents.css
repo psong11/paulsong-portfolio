@@ -1,7 +1,7 @@
 /* The rail answers the ruler: size on the right, place on the left. */
 .rail, .bar, .sheet { font-family: var(--font-serif); color: var(--color-ink); }
 .rail { display: none; position: fixed; z-index: 20; left: 20px; top: 7vh; bottom: 7vh; width: 130px; pointer-events: none; font-size: 15.5px; line-height: 1; }
-.rail::before { content: ""; position: absolute; z-index: -1; inset: -7vh 0 -7vh -20px; width: 140px; background: linear-gradient(90deg, var(--color-paper) 78%, transparent); opacity: 0; transition: opacity .5s; }
+.rail::before { content: ""; position: absolute; z-index: -1; inset: -7vh 0 -7vh -20px; width: 156px; background: linear-gradient(90deg, var(--color-paper) 82%, transparent); opacity: 0; transition: opacity .5s; }
 .rail[data-story]::before { opacity: 1; }
 .rail ol { display: flex; flex-direction: column; height: 100%; }
 .rail li { position: relative; flex-basis: 27px; min-height: 0; }

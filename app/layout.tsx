@@ -23,11 +23,11 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Paul Song — I build things to understand them",
+  title: "Paul Song — Paying attention, then building",
   description:
     "One zoom through everything I’ve built, from the size of the planet to the size of a molecule.",
   openGraph: {
-    title: "Paul Song — I build things to understand them",
+    title: "Paul Song — Paying attention, then building",
     description:
       "One zoom through everything I’ve built, from the size of the planet to the size of a molecule.",
     url: SITE_URL,

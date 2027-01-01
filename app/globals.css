@@ -251,7 +251,7 @@ body {
 }
 @media (min-width: 1180px) and (min-height: 560px) {
   :root {
-    --inset: clamp(148px, 10.4vw, 164px);
+    --inset: clamp(157px, 11vw, 172px);
   }
 }
 .after {
